@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Classification Result</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f3f4f6;
+            text-align: center;
+            padding: 30px 15px;
+        }
+
+        .container {
+            background: white;
+            max-width: 700px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        img {
+            max-width: 100%;
+            max-height: 350px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            color: #2563eb;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        a {
+            display: inline-block;
+            margin: 20px;
+            color: #2563eb;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Classification Result</h1>
+
+    <!-- Display uploaded image -->
+    <img src="{{ prediction.image.url }}" alt="Uploaded image">
+
+    <!-- Display predicted label -->
+    <h1>{{ prediction.label }}</h1>
+
+    <!-- Display confidence percentage -->
+    <p>Confidence: {{ prediction.confidence_percent }}%</p>
+
+    <!-- Link back to upload page -->
+    <a href="{% url 'upload' %}">Upload Another Image</a>
+
+    <h2>Recent Predictions</h2>
+
+    <table>
+        <tr>
+            <th>Label</th>
+            <th>Confidence</th>
+            <th>When</th>
+        </tr>
+
+        {% for p in history %}
+        <tr>
+            <td>{{ p.label }}</td>
+            <td>{{ p.confidence_percent }}%</td>
+            <td>{{ p.created_at }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</div>
+
+</body>
+</html>
